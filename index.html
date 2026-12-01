@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김영진 · 포트폴리오</title>
+<meta name="description" content="김영진 (Youngjin Kim) — 풀스택 개발자 포트폴리오 / Full-stack developer portfolio">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --text: #14161a; --muted: #5b6270;
+    --line: #e3e6eb; --accent: #2f6fed; --accent-soft: #e8f0ff;
+    --radius: 14px; --max: 880px;
+  }
+  [data-theme="dark"] {
+    --bg: #0e1013; --surface: #171a1f; --text: #eceef2; --muted: #9aa3b2;
+    --line: #262b33; --accent: #7aa7ff; --accent-soft: #1b2740;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.75;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    transition: background .2s, color .2s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  header.bar {
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .bar nav a { color: var(--muted); margin-right: 16px; font-size: 14px; }
+  .bar nav a:hover { color: var(--text); text-decoration: none; }
+  .tools { display: flex; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { border-color: var(--accent); }
+
+  .hero { padding: 72px 0 40px; }
+  .hero h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 10px; letter-spacing: -0.02em; line-height: 1.2; }
+  .hero .role { font-size: clamp(16px, 2.4vw, 19px); color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid transparent;
+  }
+  a.chip:hover { text-decoration: none; border-color: var(--accent); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 20px; margin: 0 0 18px; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; }
+  .motto {
+    border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 0 0 18px;
+    font-size: 17px; font-weight: 600;
+  }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; }
+  .card .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  .card .desc { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .card .link { font-size: 13px; display: inline-block; margin-top: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+
+  .skills { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .skills h3 { font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .timeline .when { color: var(--muted); font-size: 14px; }
+  .timeline .what b { display: block; }
+  .timeline .what .sub { color: var(--muted); font-size: 13.5px; display: block; margin-bottom: 4px; }
+  .timeline .what ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
+  .timeline .what li { display: list-item; border: 0; padding: 1px 0; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } .bar nav { display: none; } }
+
+  footer { padding: 28px 0 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+  [data-lang="ko"] .en, [data-lang="en"] .ko { display: none !important; }
+
+  @media print {
+    header.bar, .tools { display: none; }
+    body { background: #fff; color: #000; }
+    section, .card { break-inside: avoid; }
+  }
+
+  /* ===== 계절 / 이벤트 테마 ===== */
+  :root { --glow: transparent; }
+  [data-season="spring"] { --accent:#d9468a; --accent-soft:#fde6f0; --glow: rgba(255,170,205,.28); }
+  [data-season="summer"] { --accent:#0f8fb5; --accent-soft:#dff4fb; --glow: rgba(90,200,240,.25); }
+  [data-season="autumn"] { --accent:#c4561f; --accent-soft:#fdeadb; --glow: rgba(240,150,70,.25); }
+  [data-season="winter"] { --accent:#3f77d8; --accent-soft:#e6efff; --glow: rgba(150,190,255,.25); }
+  [data-theme="dark"][data-season="spring"] { --accent:#ff8cbf; --accent-soft:#3a1d2c; --glow: rgba(255,120,180,.16); }
+  [data-theme="dark"][data-season="summer"] { --accent:#58d0f0; --accent-soft:#12303a; --glow: rgba(60,180,230,.16); }
+  [data-theme="dark"][data-season="autumn"] { --accent:#ffa05a; --accent-soft:#3a2314; --glow: rgba(240,140,60,.16); }
+  [data-theme="dark"][data-season="winter"] { --accent:#8db8ff; --accent-soft:#1a2740; --glow: rgba(120,170,255,.16); }
+  [data-event="xmas"] { --accent:#c9302c; --accent-soft:#fde6e5; --glow: rgba(60,170,90,.22); }
+  [data-theme="dark"][data-event="xmas"] { --accent:#ff6b66; --accent-soft:#3a1b1b; --glow: rgba(60,170,90,.18); }
+  [data-event="chuseok"] { --accent:#b9770e; --accent-soft:#fdf0d5; --glow: rgba(255,210,100,.28); }
+  [data-theme="dark"][data-event="chuseok"] { --accent:#ffd36b; --accent-soft:#3a2f12; --glow: rgba(255,210,100,.16); }
+  [data-event="hangul"] { --accent:#2457c5; --accent-soft:#e3ecff; }
+  [data-event="seollal"], [data-event="newyear"] { --accent:#d0342c; --accent-soft:#fde8e5; }
+  [data-theme="dark"][data-event="seollal"], [data-theme="dark"][data-event="newyear"] { --accent:#ff7a70; --accent-soft:#3b1c1a; }
+
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .hero { background: radial-gradient(ellipse at 20% 0%, var(--glow), transparent 65%); border-radius: 0 0 28px 28px; }
+
+  .tools select.btn { max-width: 150px; padding-right: 6px; }
+  .banner {
+    display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: center;
+    margin: 0 0 18px; padding: 8px 14px; border-radius: 12px; font-size: 14px;
+    background: var(--accent-soft); color: var(--text); border: 1px solid var(--line);
+  }
+  .banner b { color: var(--accent); }
+
+  /* ===== 키우기 캐릭터 ===== */
+  .petbox {
+    position: fixed; right: 14px; bottom: 14px; width: 212px; z-index: 20;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 8px 12px 12px; box-shadow: 0 8px 28px rgba(0,0,0,.16); font-size: 13px;
+  }
+  .petbox .ph { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .petbox .ph button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; padding: 2px 6px; }
+  .petbox.min { width: auto; }
+  .petbox.min .pbody { display: none; }
+  .bubble {
+    min-height: 34px; margin: 4px 0 2px; padding: 6px 8px; border-radius: 10px; font-size: 12.5px;
+    background: var(--bg); border: 1px solid var(--line); line-height: 1.45;
+  }
+  .petsvg { width: 100%; height: auto; display: block; cursor: pointer; overflow: visible; }
+  .petsvg .bodyg { transform-origin: 60px 106px; transform-box: view-box; animation: idle 2.6s ease-in-out infinite; }
+  .petsvg.jump .bodyg { animation: jump .55s ease-out; }
+  .petsvg .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+  .petsvg .egg { transform-box: view-box; transform-origin: 60px 106px; animation: wobble 2.2s ease-in-out infinite; }
+  @keyframes idle { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.025,.965); } }
+  @keyframes jump { 0% { transform: translateY(0); } 40% { transform: translateY(-20px) scale(1.04); } 100% { transform: translateY(0); } }
+  @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes wobble { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  .petsvg .c, .petsvg .m-happy, .petsvg .m-ok, .petsvg .m-sad, .petsvg .horns, .petsvg .aura, .petsvg .mon, .petsvg .egg { display: none; }
+  .petsvg[data-stage="0"] .egg { display: inline; }
+  .petsvg:not([data-stage="0"]) .mon { display: inline; }
+  .petsvg[data-mood="happy"] .m-happy, .petsvg[data-mood="ok"] .m-ok, .petsvg[data-mood="sad"] .m-sad { display: inline; }
+  .petsvg[data-stage="4"] .horns, .petsvg[data-stage="5"] .horns { display: inline; }
+  .petsvg[data-stage="5"] .aura { display: inline; }
+  .petsvg[data-c="santa"] .c-santa, .petsvg[data-c="party"] .c-party, .petsvg[data-c="gat"] .c-gat,
+  .petsvg[data-c="flag"] .c-flag, .petsvg[data-c="balloon"] .c-balloon, .petsvg[data-c="songpyeon"] .c-songpyeon,
+  .petsvg[data-c="crown"] .c-crown, .petsvg[data-c="beret"] .c-beret, .petsvg[data-c="flower"] .c-flower,
+  .petsvg[data-c="shades"] .c-shades, .petsvg[data-c="leaf"] .c-leaf, .petsvg[data-c="scarf"] .c-scarf { display: inline; }
+  .petsvg[data-stage="0"] .c { display: none !important; }
+  .stat { display: grid; grid-template-columns: 52px 1fr; gap: 6px; align-items: center; margin: 5px 0; color: var(--muted); font-size: 12px; }
+  .meter { height: 7px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+  .acts { display: flex; gap: 6px; margin-top: 8px; }
+  .acts .btn { flex: 1; padding: 6px 4px; }
+  .acts .btn[disabled] { opacity: .5; cursor: default; }
+  .lv { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .heart { position: fixed; z-index: 30; pointer-events: none; font-size: 20px; animation: floatup 1s ease-out forwards; }
+  @keyframes floatup { to { transform: translateY(-60px); opacity: 0; } }
+  @media (max-width: 600px) { .petbox { width: 188px; right: 8px; bottom: 8px; } .tools select.btn { max-width: 110px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .petsvg .bodyg, .petsvg .egg, .petsvg .eye { animation: none; }
+  }
+  @media print { #fx, .petbox, .banner { display: none !important; } }
+</style>
+</head>
+<body data-lang="ko">
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#about"><span class="ko">소개</span><span class="en">About</span></a>
+      <a href="#skills"><span class="ko">기술</span><span class="en">Skills</span></a>
+      <a href="#projects"><span class="ko">프로젝트</span><span class="en">Projects</span></a>
+      <a href="#experience"><span class="ko">경력</span><span class="en">Experience</span></a>
+      <a href="#education"><span class="ko">학력·기타</span><span class="en">Education</span></a>
+      <a href="#contact"><span class="ko">연락처</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="tools">
+      <select class="btn" id="evSel" aria-label="Season / Event"></select>
+      <button class="btn" id="fxBtn" type="button">✨</button>
+      <button class="btn" id="langBtn" type="button" aria-label="Language">EN</button>
+      <button class="btn" id="themeBtn" type="button" aria-label="Theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="banner" id="evBanner"></div>
+    <h1><span class="ko">김영진</span><span class="en">Youngjin Kim</span></h1>
+    <p class="role ko">Java·Spring Boot와 Node.js 백엔드, Vue·React·Next.js 프론트엔드, PostgreSQL·MariaDB, WebSocket 실시간 처리, Docker와 클라우드 서버 운영·배포까지 직접 다루는 풀스택 개발자입니다.</p>
+    <p class="role en">A full-stack developer who works across Java/Spring Boot and Node.js back ends, Vue/React/Next.js front ends, PostgreSQL/MariaDB, real-time WebSocket systems, and Docker and cloud-server operations and deployment.</p>
+    <div class="chips">
+      <a class="chip" href="https://github.com/youngjin2022" target="_blank" rel="noopener">GitHub</a>
+      <a class="chip" href="https://www.youtube.com/@realtaeng" target="_blank" rel="noopener">YouTube</a>
+      <a class="chip" href="mailto:youngggoong2016@gmail.com">Email</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2><span class="ko">소개</span><span class="en">About</span></h2>
+    <p class="motto ko">“안 되면 되게 하라”</p>
+    <p class="motto en">“If it doesn’t work, make it work.”</p>
+
+    <div class="ko">
+      <p>2018년부터 2022년까지 특전부사관으로 복무하고 만기 전역한 뒤, 2022년 11월부터 개발자로 전향했습니다. 2024년 2월 프로젝트가 끝난 뒤 다른 프로젝트가 이어지지 않아 영업직으로 직무를 바꿔 보았지만 어려움을 느꼈고, 다시 개발 공부를 한 끝에 2024년 10월 개발직으로 돌아왔습니다. 1년을 채운 뒤 이사로 통근이 어려워져 2025년 11월에 이직했고, 2026년 초 회사의 경영 악화로 퇴사한 뒤에는 유튜브 영상을 촬영·편집·업로드해 보는 경험을 했습니다. 이후 2026년 3월에 현재 회사에 입사했습니다.</p>
+      <p>전역 후에는 상황에 맞게 유연하게 움직이며 살아갈 방향을 찾아갔습니다. 모든 회사에서 지각이나 결근 없이 성실함을 보여 주었고, 회사 환경에 잘 적응하며 동료들과도 잘 지냈습니다. 지금도 이전 직장 동료들과 연락하고 만날 만큼 인연을 가볍게 여기지 않습니다.</p>
+      <p>어떤 회사의 어떤 일이든 책임감을 갖고 처음부터 끝까지 최선을 다합니다. 해보지 못한 어려운 일을 맡게 되어도 포기하지 않고 스스로 해보며, 주변의 도움도 융통성 있게 받아 해결하는 성격입니다. “안 되면 되게 하라”는 신념으로 열심히 하겠습니다. 감사합니다.</p>
+    </div>
+    <div class="en">
+      <p>After serving in the Special Forces as a non-commissioned officer from 2018 to 2022, I became a developer in November 2022. When a project ended in February 2024 and no new one followed, I tried a sales job, found it difficult, studied development again, and returned to a developer role in October 2024. After completing a year there, a move made commuting hard, so I changed companies in November 2025. When that company ran into financial trouble in early 2026, I spent time shooting, editing and uploading YouTube videos, and I joined my current company in March 2026.</p>
+      <p>Since leaving the military I have adapted to each situation while finding the direction I want to live in. At every company I was punctual and never absent, adapted well to the environment, and got along with my colleagues. I still keep in touch with former coworkers, because I don’t take relationships lightly.</p>
+      <p>Whatever the company or task, I take responsibility and give my best from start to finish. Even when handed difficult work I have never done before, I keep trying on my own and ask for help flexibly to get it solved. I work hard with the belief that if it doesn’t work, you make it work. Thank you.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2><span class="ko">기술 스택</span><span class="en">Skills</span></h2>
+    <div class="skills">
+      <div class="card">
+        <h3>Frontend</h3>
+        <div class="tags"><span class="tag">Vue.js</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">React Hook Form</span><span class="tag">React Router</span><span class="tag">React D3</span><span class="tag">jQuery</span><span class="tag">Ajax</span><span class="tag">Angular</span><span class="tag">Tailwind CSS</span></div>
+      </div>
+      <div class="card">
+        <h3>Backend</h3>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring MVC</span><span class="tag">MyBatis</span><span class="tag">JSP</span><span class="tag">Node.js</span><span class="tag">NextAuth</span><span class="tag">REST API</span><span class="tag">WebSocket</span></div>
+      </div>
+      <div class="card">
+        <h3>Database</h3>
+        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MariaDB</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Prisma</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="ko">서버 · 인프라 · 모바일</span><span class="en">Servers · Infra · Mobile</span></h3>
+        <div class="tags"><span class="tag">Gabia Cloud</span><span class="tag">Docker</span><span class="tag">Netlify</span><span class="tag">Capacitor</span><span class="tag">Android</span><span class="tag">iOS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><span class="ko">프로젝트</span><span class="en">Projects</span></h2>
+    <div class="grid">
+      <article class="card">
+        <h3><span class="ko">요양시스 디지털 전환 솔루션</span><span class="en">Nursing-care Digital Transformation Solution</span></h3>
+        <div class="meta"><span class="ko">해리지앤디 · 2022.11 – 2024.02</span><span class="en">Harry G&amp;D · Nov 2022 – Feb 2024</span></div>
+        <p class="desc ko">수기로 관리하던 요양 업무를 전산화해 업무 효율을 높인 상용 서비스입니다. Vue.js 웹 퍼블리싱과 Spring Boot 연동, 화면 설계, 저장·수정·삭제 기능 개발을 맡았고 현재 실제 매출이 발생하고 있습니다.</p>
+        <p class="desc en">A commercial service that digitized paper-based nursing-care work to improve efficiency. I handled Vue.js front-end work, Spring Boot integration, screen design, and create/update/delete features. It now generates real revenue.</p>
+        <div class="tags"><span class="tag">Vue.js</span><span class="tag">Spring Boot</span><span class="tag">MyBatis</span></div>
+      </article>
+
+      <article class="card">
+        <h3><span class="ko">해리지앤디 공식 웹사이트</span><span class="en">Harry G&amp;D Official Website</span></h3>
+        <div class="meta"><span class="ko">해리지앤디 · 2023.11 – 2024.01</span><span class="en">Harry G&amp;D · Nov 2023 – Jan 2024</span></div>
+        <p class="desc ko">회사 공식 웹사이트의 초기 설계와 개발을 맡아 서비스 기초 구조를 마련했습니다. 이후 확장과 수정이 가능한 구조로 정리했습니다.</p>
+        <p class="desc en">Designed and built the initial version of the company website, laying a structure that could be extended and modified later.</p>
+        <div class="tags"><span class="tag">Vue.js</span><span class="tag">Spring Boot</span></div>
+        <a class="link" href="https://www.harrygnd.co.kr/" target="_blank" rel="noopener">harrygnd.co.kr ↗</a>
+      </article>
+
+      <article class="card">
+        <h3><span class="ko">스마트팩토리 모니터링 시스템</span><span class="en">Smart-factory Monitoring System</span></h3>
+        <div class="meta"><span class="ko">퓨처메인 · 2024.10 – 2025.10</span><span class="en">Futuremain · Oct 2024 – Oct 2025</span></div>
+        <p class="desc ko">협업 업체의 실시간 웹소켓 데이터를 모니터링하는 시스템을 구축하고 리소스를 최적화해 안정성을 확보했습니다. 대형 공장 현장에 도입되었으며 현장 방문 배포까지 직접 수행했습니다.</p>
+        <p class="desc en">Built a system that monitors real-time WebSocket data from partner companies and optimized resources for stability. It was adopted at large factories, and I deployed it on site myself.</p>
+        <div class="tags"><span class="tag">WebSocket</span><span class="tag">React</span><span class="tag">Node.js</span></div>
+      </article>
+
+      <article class="card">
+        <h3><span class="ko">사내 지식 관리 위키</span><span class="en">Internal Knowledge Wiki</span></h3>
+        <div class="meta"><span class="ko">퓨처메인 · 2025.07 – 2025.08</span><span class="en">Futuremain · Jul – Aug 2025</span></div>
+        <p class="desc ko">흩어진 사내 문서를 한곳에 모으는 위키 시스템입니다. 실시간 공동 편집, 문서 버전 관리, PDF 추출, 서버 환경 구축을 구현했습니다.</p>
+        <p class="desc en">A wiki that brings scattered company documents into one place. I implemented real-time collaborative editing, document versioning, PDF export, and the server environment.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Real-time editing</span><span class="tag">PDF</span></div>
+      </article>
+
+      <article class="card">
+        <h3><span class="ko">자동차 렌트 플랫폼 ‘루나카’</span><span class="en">Car-rental Platform “Lunacar”</span></h3>
+        <div class="meta"><span class="ko">그랜드소프트 · 2025.11 – 2026.01</span><span class="en">Grandsoft · Nov 2025 – Jan 2026</span></div>
+        <p class="desc ko">고객과 렌트카 업체 간 이력 관리와 예약 구조로 분쟁을 줄이는 서비스입니다. Next.js와 Node.js로 관리자 페이지, 관리자 API, 앱 API를 개발했고, 임원진 앞에서 직접 코드 리뷰를 진행했습니다.</p>
+        <p class="desc en">A service that reduces disputes between customers and rental companies through history tracking and a reservation structure. I built the admin page, admin API and app API with Next.js and Node.js, and led a code review in front of the executives.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
+      </article>
+
+      <article class="card">
+        <h3><span class="ko">물리치료실 현황 관리 시스템</span><span class="en">Physical-therapy Room Status Dashboard</span></h3>
+        <div class="meta"><span class="ko">개인 프로젝트 · 2025.05 – 2025.06</span><span class="en">Personal project · May – Jun 2025</span></div>
+        <p class="desc ko">기획부터 개발까지 혼자 진행한 웹 대시보드입니다. 데스크와 치료실 간 정보 공유 불편을 해소했고, 별도 설치 없이 URL로 모바일에서도 확인할 수 있습니다.</p>
+        <p class="desc en">A web dashboard I planned and built alone, easing information sharing between the front desk and treatment rooms. It runs from a URL with no installation, including on mobile.</p>
+        <div class="tags"><span class="tag">Web</span><span class="tag">Mobile web</span><span class="tag">Netlify</span></div>
+        <a class="link" href="https://ptdashboard.netlify.app/desk" target="_blank" rel="noopener">ptdashboard.netlify.app ↗</a>
+      </article>
+
+      <article class="card">
+        <h3><span class="ko">치료실 관리 SaaS</span><span class="en">Treatment-room Management SaaS</span></h3>
+        <div class="meta"><span class="ko">개인 프로젝트 · 2026</span><span class="en">Personal project · 2026</span></div>
+        <p class="desc ko">병원 단위로 데이터를 분리하는 멀티테넌트 구조에서 환자, 치료실, 치료법, 예약, 직원을 관리하고 치료 타이머를 제공합니다. Android/iOS 앱 셸도 포함합니다.</p>
+        <p class="desc en">A multi-tenant service that isolates data per clinic and manages patients, rooms, treatments, bookings and staff, with a treatment timer and Android/iOS app shells.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Capacitor</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2><span class="ko">경력</span><span class="en">Experience</span></h2>
+    <ul class="timeline">
+      <li>
+        <div class="when"><span class="ko">2026.03 – 현재</span><span class="en">Mar 2026 – Present</span></div>
+        <div class="what"><b><span class="ko">디지타스</span><span class="en">Digitas</span></b>
+          <span class="sub ko">신사업운영실 · 사원 · 백엔드/서버 개발</span><span class="sub en">New Business Operations · Staff · Back end / Servers</span>
+          <ul class="ko">
+            <li>가비아 클라우드 서버를 운영하며 프로그램 4종을 관리</li>
+            <li>회사 업무·재무 관리, 물류 관리 프로그램의 유지보수와 서버 운영</li>
+            <li>셀링툴·인스타그램 자동화 프로그램, 외주 작업 계약 관리 프로그램을 처음부터 직접 개발하고 서버에 배포</li>
+          </ul>
+          <ul class="en">
+            <li>Operate Gabia Cloud servers and manage four programs</li>
+            <li>Maintain and host the company business/finance and logistics programs</li>
+            <li>Built from scratch and deployed a selling-tool / Instagram automation program and a contractor-agreement management program</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="ko">2025.11 – 2026.02</span><span class="en">Nov 2025 – Feb 2026</span></div>
+        <div class="what"><b><span class="ko">그랜드소프트</span><span class="en">Grandsoft</span></b>
+          <span class="sub ko">개발팀 · 주임 · 백엔드/서버 개발</span><span class="sub en">Development Team · Associate · Back end</span>
+          <ul class="ko">
+            <li>React 관리자 페이지, Node.js 관리자 API·앱 API, PostgreSQL 개발</li>
+            <li>렌트카 예약 서비스 플랫폼 ‘루나카’를 3인 팀으로 개발</li>
+          </ul>
+          <ul class="en">
+            <li>Built the React admin page, Node.js admin/app APIs and PostgreSQL schema</li>
+            <li>Developed the “Lunacar” rental reservation platform in a team of three</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="ko">2024.10 – 2025.10</span><span class="en">Oct 2024 – Oct 2025</span></div>
+        <div class="what"><b><span class="ko">퓨처메인</span><span class="en">Futuremain</span></b>
+          <span class="sub ko">IT 연구개발팀 · 사원 · 웹 개발</span><span class="sub en">IT R&amp;D · Staff · Web development</span>
+          <ul class="ko">
+            <li>실시간 웹소켓 데이터 모니터링 시스템 구축과 리소스 최적화</li>
+            <li>자사 문서 관리 사내 위키 시스템 개발</li>
+          </ul>
+          <ul class="en">
+            <li>Built a real-time WebSocket data monitoring system and optimized its resources</li>
+            <li>Developed an internal document-management wiki</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="ko">2022.11 – 2024.01</span><span class="en">Nov 2022 – Jan 2024</span></div>
+        <div class="what"><b><span class="ko">해리지앤디</span><span class="en">Harry G&amp;D</span></b>
+          <span class="sub ko">개발연구팀 · 사원 · 웹 개발</span><span class="sub en">R&amp;D · Staff · Web development</span>
+          <ul class="ko">
+            <li>Vue.js 웹 퍼블리싱과 Spring Boot 연동 개발</li>
+            <li>백엔드 단건·다건 저장, 수정, 삭제 기능 구현</li>
+            <li>사용자 의도 파악, 요구사항 수시 확인, 결과물 발표와 협업 커뮤니케이션</li>
+          </ul>
+          <ul class="en">
+            <li>Vue.js front end integrated with Spring Boot</li>
+            <li>Implemented single/bulk create, update and delete on the back end</li>
+            <li>Clarified user intent, checked requirements continuously, presented results and collaborated</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="ko">2018.01 – 2022.01</span><span class="en">Jan 2018 – Jan 2022</span></div>
+        <div class="what"><b><span class="ko">특수전학교</span><span class="en">Special Warfare School</span></b>
+          <span class="sub ko">첩보부대 · 특전부사관 (4년 6개월 만기 전역)</span><span class="sub en">Intelligence unit · Special Forces NCO (4.5 years, honorable discharge)</span>
+          <ul class="ko">
+            <li>첩보 계획 수립과 진행, 중대 통신담당관으로서 임무 수행과 교육 진행</li>
+            <li>2019년 12월 인천공항 코로나 방역 지원, 혹한기·해상·산악·강하 등 다수 훈련 수료</li>
+          </ul>
+          <ul class="en">
+            <li>Planned and ran intelligence operations; served as company communications officer, carrying out missions and training</li>
+            <li>Supported COVID-19 quarantine at Incheon Airport (Dec 2019); completed cold-weather, maritime, mountain and airborne training, among others</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2><span class="ko">학력 · 교육 · 자격</span><span class="en">Education · Training · Certificates</span></h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">2020.02 – 2022.02</div>
+        <div class="what"><b><span class="ko">부천대학교</span><span class="en">Bucheon University</span></b>
+          <span class="sub ko">정보통신과 (2·3년제) 졸업 · 학점 3.72 / 4.5</span><span class="sub en">Information &amp; Communication (2–3 year program), graduated · GPA 3.72 / 4.5</span></div>
+      </li>
+      <li>
+        <div class="when">2022.05 – 2022.10</div>
+        <div class="what"><b><span class="ko">휴먼교육센터</span><span class="en">Human Education Center</span></b>
+          <span class="sub ko">Java, JavaScript, jQuery, Ajax, MyBatis, XML, Spring Framework, Oracle DB 학습 · Spring 기반 쇼핑몰 팀 프로젝트</span><span class="sub en">Java, JavaScript, jQuery, Ajax, MyBatis, XML, Spring Framework, Oracle DB · Spring-based shopping-mall team project</span></div>
+      </li>
+      <li>
+        <div class="when"><span class="ko">자격증</span><span class="en">Certificates</span></div>
+        <div class="what"><b><span class="ko">수상인명구조원 · 1종 보통 운전면허</span><span class="en">Water Lifesaving Certificate · Class 1 Driver’s License</span></b></div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2><span class="ko">연락처</span><span class="en">Contact</span></h2>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li>Email · <a href="mailto:youngggoong2016@gmail.com">youngggoong2016@gmail.com</a></li>
+      <li>GitHub · <a href="https://github.com/youngjin2022" target="_blank" rel="noopener">github.com/youngjin2022</a></li>
+      <li>YouTube · <a href="https://www.youtube.com/@realtaeng" target="_blank" rel="noopener">@realtaeng</a></li>
+    </ul>
+  </section>
+</main>
+<aside id="pet" class="petbox" aria-label="Pet"></aside>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Youngjin Kim</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var themeBtn = document.getElementById("themeBtn"), langBtn = document.getElementById("langBtn");
+
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+  }
+  function applyLang(l) {
+    body.setAttribute("data-lang", l);
+    root.lang = l;
+    langBtn.textContent = l === "ko" ? "EN" : "KO";
+    document.title = l === "ko" ? "김영진 · 포트폴리오" : "Youngjin Kim · Portfolio";
+  }
+
+  var prefersDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(get("theme") || (prefersDark ? "dark" : "light"));
+  applyLang(get("lang") || ((navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en"));
+
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next); set("theme", next);
+  });
+  langBtn.addEventListener("click", function () {
+    var next = body.getAttribute("data-lang") === "ko" ? "en" : "ko";
+    applyLang(next); set("lang", next);
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* ===== 계절·공휴일 이벤트 + 키우기 캐릭터 ===== */
+(function () {
+  "use strict";
+  var root = document.documentElement, body = document.body;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lang() { return body.getAttribute("data-lang") === "en" ? "en" : "ko"; }
+  function dark() { return root.getAttribute("data-theme") === "dark"; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
+
+  /* ---------- 이벤트 / 계절 정의 ---------- */
+  var EV = {
+    newyear:   { ico: "🎆", fx: "fireworks", c: "party",     ko: "신정",   en: "New Year's Day",
+      kb: "새해 복 많이 받으세요!", eb: "Happy New Year!",
+      kl: ["새해 복 많이 받으세요! 🎆", "올해도 잘 부탁해요!", "소원은 빌었어요?"], el: ["Happy New Year! 🎆", "Let's make this year great!", "Did you make a wish?"] },
+    seollal:   { ico: "🧧", fx: "seollal",   c: "gat",       ko: "설날",   en: "Seollal (Lunar New Year)",
+      kb: "새해 복 많이 받으세요!", eb: "Happy Lunar New Year!",
+      kl: ["새해 복 많이 받으세요! 🧧", "세배 드립니다~", "떡국은 드셨어요?"], el: ["Happy Lunar New Year! 🧧", "I bow to you for good luck~", "Had your tteokguk yet?"] },
+    samiljeol: { ico: "📣", fx: "flags",     c: "flag",      ko: "삼일절", en: "Independence Movement Day",
+      kb: "3·1절, 그날의 함성을 기억합니다.", eb: "Remembering March 1st, 1919.",
+      kl: ["3·1절, 그날을 기억해요", "대한독립 만세! 🙌", "태극기가 펄럭여요"], el: ["Remembering March 1st", "Long live independence! 🙌", "The flag is waving"] },
+    children:  { ico: "🎈", fx: "balloons",  c: "balloon",   ko: "어린이날", en: "Children's Day",
+      kb: "어린이날 축하해요!", eb: "Happy Children's Day!",
+      kl: ["어린이날이다! 🎈", "풍선 하나 줄까요?", "신나게 놀아요!"], el: ["It's Children's Day! 🎈", "Want a balloon?", "Let's play all day!"] },
+    liberation:{ ico: "🎉", fx: "flags",     c: "flag",      ko: "광복절", en: "Liberation Day",
+      kb: "광복절, 자유의 소중함을 기억합니다.", eb: "Liberation Day — cherishing freedom.",
+      kl: ["광복절, 자유의 소중함을 기억해요", "만세! 🙌", "태극기 펄럭~"], el: ["Cherishing freedom today", "Hooray! 🙌", "Flags are flying~"] },
+    chuseok:   { ico: "🌕", fx: "chuseok",   c: "songpyeon", ko: "추석",   en: "Chuseok (Harvest Moon)",
+      kb: "풍성한 한가위 되세요!", eb: "Happy Chuseok!",
+      kl: ["풍성한 한가위 되세요! 🌕", "송편 먹고 싶다 😋", "보름달이 휘영청!"], el: ["Happy Chuseok! 🌕", "I want some songpyeon 😋", "What a bright full moon!"] },
+    gaecheon:  { ico: "🌅", fx: "rays",      c: "crown",     ko: "개천절", en: "National Foundation Day",
+      kb: "개천절, 나라가 열린 날입니다.", eb: "National Foundation Day.",
+      kl: ["개천절, 하늘이 열린 날이에요 ✨", "나라를 연 날을 기억해요"], el: ["The day the heavens opened ✨", "Remembering the founding of the nation"] },
+    hangul:    { ico: "🔤", fx: "hangul",    c: "beret",     ko: "한글날", en: "Hangul Day",
+      kb: "한글날, 한글의 아름다움을 기억합니다.", eb: "Hangul Day — celebrating the Korean alphabet.",
+      kl: ["한글날! ㄱㄴㄷ 🔤", "세종대왕님 감사해요", "가나다라마바사~"], el: ["Hangul Day! ㄱㄴㄷ 🔤", "Thank you, King Sejong", "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ~"] },
+    xmas:      { ico: "🎄", fx: "xmas",      c: "santa",     ko: "크리스마스", en: "Christmas",
+      kb: "메리 크리스마스!", eb: "Merry Christmas!",
+      kl: ["메리 크리스마스! 🎄", "산타 모자 어때요?", "눈이 펑펑 내려요 ❄️"], el: ["Merry Christmas! 🎄", "How's my Santa hat?", "It's snowing so much ❄️"] }
+  };
+  var SEASON = {
+    spring: { ico: "🌸", fx: "petals",  c: "flower", ko: "봄",   en: "Spring",
+      kl: ["벚꽃이 흩날려요 🌸", "봄바람이 좋아요"], el: ["Cherry blossoms are falling 🌸", "I love the spring breeze"] },
+    summer: { ico: "🌊", fx: "bubbles", c: "shades", ko: "여름", en: "Summer",
+      kl: ["덥다 더워 😎", "시원한 게 먹고 싶어요"], el: ["So hot today 😎", "I want something cold"] },
+    autumn: { ico: "🍁", fx: "leaves",  c: "leaf",   ko: "가을", en: "Autumn",
+      kl: ["단풍이 예뻐요 🍁", "가을 하늘 좋다"], el: ["The leaves are so pretty 🍁", "What a lovely autumn sky"] },
+    winter: { ico: "⛄", fx: "snow",    c: "scarf",  ko: "겨울", en: "Winter",
+      kl: ["눈 오는 날이 좋아요 ⛄", "목도리가 따뜻해요"], el: ["I love snowy days ⛄", "My scarf is so warm"] }
+  };
+  var ORDER = ["newyear", "seollal", "samiljeol", "children", "liberation", "chuseok", "gaecheon", "hangul", "xmas"];
+
+  /* ---------- 날짜 판정 (음력은 Intl 중국력 사용) ---------- */
+  var fmtLunar = null;
+  try { fmtLunar = new Intl.DateTimeFormat("en-u-ca-chinese", { month: "numeric", day: "numeric" }); } catch (e) {}
+  function lunar(d) {
+    if (!fmtLunar) return null;
+    var m, dd;
+    fmtLunar.formatToParts(d).forEach(function (x) { if (x.type === "month") m = x.value; if (x.type === "day") dd = x.value; });
+    if (!/^\d+$/.test(m || "")) return null; // 윤달 제외
+    return [+m, +dd];
+  }
+  function eventFor(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    if (m === 1 && day === 1) return "newyear";
+    if (m === 3 && day === 1) return "samiljeol";
+    if (m === 5 && day === 5) return "children";
+    if (m === 8 && day === 15) return "liberation";
+    if (m === 10 && day === 3) return "gaecheon";
+    if (m === 10 && day === 9) return "hangul";
+    if (m === 12 && (day === 24 || day === 25)) return "xmas";
+    for (var off = -1; off <= 1; off++) {
+      var l = lunar(new Date(d.getFullYear(), d.getMonth(), d.getDate() + off, 12));
+      if (!l) continue;
+      if (l[0] === 1 && l[1] === 1) return "seollal";
+      if (l[0] === 8 && l[1] === 15) return "chuseok";
+    }
+    return null;
+  }
+  function seasonFor(d) {
+    var m = d.getMonth() + 1;
+    return m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter";
+  }
+  function nextEvent(from) {
+    for (var i = 1; i <= 400; i++) {
+      var d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i, 12);
+      var e = eventFor(d);
+      if (e && e !== eventFor(from)) return { id: e, days: i };
+    }
+    return null;
+  }
+
+  /* ---------- 모드 (자동 / 미리보기) ---------- */
+  var qs = (location.search.match(/[?&]event=([a-z]+)/) || [])[1];
+  var mode = qs || get("evmode") || "auto";
+  var state = { ev: null, season: "winter", fx: "snow", c: "scarf" };
+
+  function resolve() {
+    var now = new Date();
+    if (mode === "auto") { state.ev = eventFor(now); state.season = seasonFor(now); }
+    else if (EV[mode]) { state.ev = mode; state.season = seasonFor(now); }
+    else if (SEASON[mode]) { state.ev = null; state.season = mode; }
+    else { mode = "auto"; resolve(); return; }
+    var def = state.ev ? EV[state.ev] : SEASON[state.season];
+    state.fx = def.fx; state.c = def.c;
+    root.setAttribute("data-season", state.season);
+    if (state.ev) root.setAttribute("data-event", state.ev); else root.removeAttribute("data-event");
+  }
+
+  /* ---------- 문구 ---------- */
+  var T = {
+    ko: { auto: "📅 오늘 날짜 (자동)", seasons: "계절", events: "공휴일·이벤트", fxOn: "배경 효과 켜기", fxOff: "배경 효과 끄기",
+      pet: "🐾 꼬미 키우기", feed: "🍙 먹이", play: "🎾 놀기", full: "포만감", mood: "기분", lv: "Lv.", next: "다음 성장까지", max: "최고 단계!",
+      stages: ["알", "아기", "어린이", "청소년", "어른", "전설"], today: "오늘은", preview: "미리보기", nextEv: "다음 이벤트", d: "D-",
+      hungry: "배고파요… 🍙", fed: "냠냠! 맛있어요 😋", played: "와! 신나요! 🎾", petted: "헤헤, 좋아요 💕", wait: "잠깐만요, 아직 배불러요~", hatch: "알이 깨졌어요! 🐣", grow: "성장했어요! ✨", daily: "오늘 첫 방문 보너스 +10 XP 🎁", reset: "처음부터 다시", resetQ: "꼬미를 처음부터 다시 키울까요?" },
+    en: { auto: "📅 Today (auto)", seasons: "Seasons", events: "Holidays & events", fxOn: "Turn effects on", fxOff: "Turn effects off",
+      pet: "🐾 Raise Kkomi", feed: "🍙 Feed", play: "🎾 Play", full: "Fullness", mood: "Mood", lv: "Lv.", next: "To next stage", max: "Max stage!",
+      stages: ["Egg", "Baby", "Kid", "Teen", "Adult", "Legend"], today: "Today is", preview: "Preview", nextEv: "Next event", d: "D-",
+      hungry: "I'm hungry… 🍙", fed: "Yum! Delicious 😋", played: "Wheee! So fun! 🎾", petted: "Hehe, that feels nice 💕", wait: "Hold on, I'm still full~", hatch: "I hatched! 🐣", grow: "I grew up! ✨", daily: "First visit today: +10 XP 🎁", reset: "Start over", resetQ: "Start raising Kkomi over from the beginning?" }
+  };
+  function t(k) { return T[lang()][k]; }
+
+  /* ---------- 상단 선택기 / 배너 ---------- */
+  var sel = document.getElementById("evSel"), fxBtn = document.getElementById("fxBtn"), banner = document.getElementById("evBanner");
+  function buildSelect() {
+    var L = lang(), h = '<option value="auto">' + t("auto") + "</option>";
+    h += '<optgroup label="' + t("seasons") + '">';
+    Object.keys(SEASON).forEach(function (k) { h += '<option value="' + k + '">' + SEASON[k].ico + " " + SEASON[k][L] + "</option>"; });
+    h += '</optgroup><optgroup label="' + t("events") + '">';
+    ORDER.forEach(function (k) { h += '<option value="' + k + '">' + EV[k].ico + " " + EV[k][L] + "</option>"; });
+    h += "</optgroup>";
+    sel.innerHTML = h; sel.value = mode;
+  }
+  function renderBanner() {
+    var L = lang(), now = new Date(), h = "";
+    if (mode !== "auto") h += "<span>🔎 " + t("preview") + "</span>";
+    if (state.ev) {
+      var e = EV[state.ev];
+      h += "<b>" + e.ico + " " + (L === "ko" ? e.kb : e.eb) + "</b>";
+      if (mode === "auto") h += "<span>" + t("today") + " " + e[L] + (L === "ko" ? "입니다" : "") + "</span>";
+    } else {
+      var s = SEASON[state.season];
+      h += "<b>" + s.ico + " " + s[L] + "</b>";
+      if (mode === "auto") {
+        var n = nextEvent(now);
+        if (n) h += "<span>" + t("nextEv") + " · " + EV[n.id].ico + " " + EV[n.id][L] + " " + t("d") + n.days + "</span>";
+      }
+    }
+    banner.innerHTML = h;
+  }
+
+  /* ================== 배경 효과 (canvas) ================== */
+  var cv = document.getElementById("fx"), cx = cv.getContext("2d");
+  var W = 0, H = 0, parts = [], acc = 0, last = 0, running = false, scale = 1, accentCol = "#2f6fed", frame = 0;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fxOn = get("fx") ? get("fx") === "1" : !reduce;
+
+  function resize() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scale = Math.max(0.5, Math.min(1.4, (W * H) / (1280 * 720)));
+  }
+  var CONF = ["#ff5a6e", "#ffcf3a", "#4cc3ff", "#7be07b", "#b58cff"];
+  function fall(o) { return Object.assign({ x: rnd(-20, W), y: -14, vx: rnd(-12, 12), vy: rnd(28, 60), sw: rnd(.5, 1.5), r: rnd(0, 6.28), vr: rnd(-2, 2) }, o); }
+  function emo(chars, s0, s1) { return fall({ k: "emo", ch: pick(chars), s: rnd(s0, s1) }); }
+  function conf() { return fall({ k: "conf", s: rnd(5, 9), c: pick(CONF), vy: rnd(40, 90), vr: rnd(-6, 6) }); }
+  function flake() { return fall({ k: "dot", s: rnd(1.6, 4.2), c: dark() ? "#ffffff" : "#8db8e8", a: rnd(.55, .95), vy: rnd(24, 60) }); }
+
+  var SCENES = {
+    petals:  { rate: 14, make: function () { return fall({ k: "petal", s: rnd(6, 11), c: pick(["#ffb7d1", "#ffc9dd", "#ff9fc3", "#ffe3ee"]), vx: rnd(15, 40) }); } },
+    bubbles: { rate: 7,  make: function () { return { k: "bub", x: rnd(0, W), y: H + 12, vx: rnd(-6, 6), vy: rnd(-55, -25), s: rnd(4, 13), sw: rnd(.5, 1.5), c: pick(["#4fb8f0", "#7fdcc9", "#6ea8ff"]) }; } },
+    leaves:  { rate: 11, make: function () { return fall({ k: "leaf", s: rnd(8, 14), c: pick(["#e8743b", "#d9a521", "#c5442c", "#a8541d", "#e29a2b"]), vx: rnd(-20, 30), vy: rnd(30, 65), vr: rnd(-2.5, 2.5) }); } },
+    snow:    { rate: 26, make: flake },
+    fireworks: { rate: .9, make: function () { return { k: "rocket", x: rnd(W * .15, W * .85), y: H + 6, vy: -rnd(420, 560), ty: rnd(H * .12, H * .5), c: pick(["#ff5a6e", "#ffcf3a", "#4cc3ff", "#7be07b", "#d28bff", "#ffffff"]) }; },
+      extra: { rate: 6, make: conf } },
+    seollal: { rate: 9, make: function () { return Math.random() < .45 ? emo(["🧧"], 20, 30) : fall({ k: "dot", s: rnd(2, 4.5), c: "#f5b82e", a: .95, vy: rnd(40, 80) }); } },
+    flags:   { rate: 8, make: function () { return Math.random() < .5 ? fall({ k: "flag", s: rnd(16, 24), vy: rnd(28, 50), vr: rnd(-.8, .8) }) : conf(); } },
+    balloons:{ rate: 5, make: function () { return { k: "bln", x: rnd(10, W - 10), y: H + 40, vx: 0, vy: -rnd(38, 80), s: rnd(15, 24), sw: rnd(.6, 1.4), c: pick(["#ff5a6e", "#ffcf3a", "#4cc3ff", "#7be07b", "#b58cff", "#ff9a3c"]) }; } },
+    chuseok: { rate: 8, make: function () { return Math.random() < .25 ? emo(["🥮", "🌾", "🍂"], 20, 28) : fall({ k: "leaf", s: rnd(8, 13), c: pick(["#e29a2b", "#d9a521", "#c5742c"]), vr: rnd(-2, 2) }); },
+      pre: function () {
+        var R = Math.min(W, H) * .13, x = W * .82, y = H * .17;
+        var g = cx.createRadialGradient(x, y, R * .6, x, y, R * 2.6);
+        g.addColorStop(0, "rgba(255,230,140,.55)"); g.addColorStop(1, "rgba(255,230,140,0)");
+        cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, R * 2.6, 0, 6.283); cx.fill();
+        var m = cx.createRadialGradient(x - R * .3, y - R * .3, R * .2, x, y, R);
+        m.addColorStop(0, "#fffbe0"); m.addColorStop(1, "#ffd86b");
+        cx.fillStyle = m; cx.beginPath(); cx.arc(x, y, R, 0, 6.283); cx.fill();
+        cx.fillStyle = "rgba(200,160,60,.25)";
+        [[-.3, -.1, .18], [.25, .2, .14], [.05, -.35, .1]].forEach(function (c) { cx.beginPath(); cx.arc(x + c[0] * R, y + c[1] * R, c[2] * R, 0, 6.283); cx.fill(); });
+      } },
+    rays:    { rate: 5, make: function () { return fall({ k: "dot", s: rnd(1.5, 3.5), c: "#ffcf3a", a: .9, vy: rnd(-30, -12), y: H + 10, vx: rnd(-6, 6) }); },
+      pre: function (tm) {
+        for (var i = 0; i < 5; i++) {
+          var x = W * (.1 + i * .2), a = .1 + .07 * Math.sin(tm * .8 + i * 1.3);
+          var g = cx.createLinearGradient(x, 0, x, H * .85);
+          g.addColorStop(0, "rgba(255,214,120," + a * 2 + ")"); g.addColorStop(1, "rgba(255,214,120,0)");
+          cx.fillStyle = g; cx.beginPath(); cx.moveTo(x - 6, 0); cx.lineTo(x + 6, 0); cx.lineTo(x + 90, H * .85); cx.lineTo(x - 90, H * .85); cx.closePath(); cx.fill();
+        }
+      } },
+    hangul:  { rate: 7, make: function () { return { k: "txt", ch: pick("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ가나다라마바사한글".split("")), x: rnd(0, W), y: H + 20, vx: rnd(-8, 8), vy: -rnd(25, 55), s: rnd(18, 40), r: rnd(-.4, .4), a: .8, sw: rnd(.4, 1.1) }; } },
+    xmas:    { rate: 26, make: function () { return Math.random() < .14 ? emo(["🎁", "⭐", "🔔", "🎄"], 18, 26) : flake(); } }
+  };
+
+  function burst(r) {
+    var n = 38, base = rnd(0, 6.28);
+    for (var i = 0; i < n; i++) {
+      var ang = base + i / n * 6.283, sp = rnd(50, 170);
+      parts.push({ k: "spark", x: r.x, y: r.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 70, life: 1.1, s: rnd(1.5, 2.6), c: r.c, a: 1 });
+    }
+  }
+  function drawP(p) {
+    cx.save(); cx.globalAlpha = p.a == null ? 1 : p.a;
+    switch (p.k) {
+      case "dot": case "spark": cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 6.283); cx.fill(); break;
+      case "petal": cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.beginPath(); cx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.283); cx.fill(); break;
+      case "leaf": cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.beginPath(); cx.moveTo(0, -p.s); cx.quadraticCurveTo(p.s * .9, 0, 0, p.s); cx.quadraticCurveTo(-p.s * .9, 0, 0, -p.s); cx.fill();
+        cx.strokeStyle = "rgba(0,0,0,.25)"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(0, -p.s); cx.lineTo(0, p.s); cx.stroke(); break;
+      case "emo": cx.translate(p.x, p.y); cx.rotate(p.r); cx.font = p.s + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(p.ch, 0, 0); break;
+      case "txt": cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = accentCol; cx.font = "700 " + p.s + 'px "Pretendard","Malgun Gothic",sans-serif'; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(p.ch, 0, 0); break;
+      case "bub": cx.strokeStyle = p.c; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 6.283); cx.stroke();
+        cx.fillStyle = "rgba(255,255,255,.55)"; cx.beginPath(); cx.arc(p.x - p.s * .35, p.y - p.s * .35, p.s * .22, 0, 6.283); cx.fill(); break;
+      case "bln": cx.strokeStyle = "rgba(120,120,120,.6)"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(p.x, p.y + p.s * 1.2); cx.quadraticCurveTo(p.x + 8, p.y + p.s * 2.2, p.x - 2, p.y + p.s * 3.2); cx.stroke();
+        cx.fillStyle = p.c; cx.beginPath(); cx.ellipse(p.x, p.y, p.s * .8, p.s, 0, 0, 6.283); cx.fill();
+        cx.fillStyle = "rgba(255,255,255,.45)"; cx.beginPath(); cx.ellipse(p.x - p.s * .3, p.y - p.s * .35, p.s * .15, p.s * .28, -.4, 0, 6.283); cx.fill(); break;
+      case "conf": cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); break;
+      case "flag": var w = p.s * 1.5, h = p.s; cx.translate(p.x, p.y); cx.rotate(p.r * .5);
+        cx.fillStyle = "#fff"; cx.strokeStyle = "rgba(0,0,0,.2)"; cx.lineWidth = 1; cx.fillRect(-w / 2, -h / 2, w, h); cx.strokeRect(-w / 2, -h / 2, w, h);
+        cx.fillStyle = "#cd2e3a"; cx.beginPath(); cx.arc(0, 0, h * .27, Math.PI, 0); cx.fill();
+        cx.fillStyle = "#0047a0"; cx.beginPath(); cx.arc(0, 0, h * .27, 0, Math.PI); cx.fill();
+        cx.fillStyle = "#111"; var bw = w * .12, bh = h * .2;
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { cx.fillRect(q[0] * w * .36 - bw / 2, q[1] * h * .3 - bh / 2, bw, bh); }); break;
+      case "rocket": cx.strokeStyle = p.c; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x, p.y + 12); cx.stroke(); break;
+    }
+    cx.restore();
+  }
+  function loop(ts) {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    if (document.hidden) { last = ts; return; }
+    var dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; frame++;
+    var sc = SCENES[state.fx]; if (!sc) return;
+    if (frame % 90 === 0) accentCol = getComputedStyle(root).getPropertyValue("--accent").trim() || accentCol;
+    acc += sc.rate * scale * dt;
+    while (acc >= 1 && parts.length < 220) { acc -= 1; parts.push(sc.make()); }
+    if (sc.extra) { sc._a = (sc._a || 0) + sc.extra.rate * scale * dt; while (sc._a >= 1) { sc._a -= 1; parts.push(sc.extra.make()); } }
+    if (acc > 3) acc = 0;
+    var tm = ts / 1000;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i]; p.t = (p.t || 0) + dt;
+      if (p.k === "rocket") { p.y += p.vy * dt; if (p.y <= p.ty) { p.dead = 1; burst(p); } continue; }
+      if (p.k === "spark") { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * .8; p.a = Math.max(0, p.life); if (p.life <= 0) p.dead = 1; continue; }
+      p.x += (p.vx + (p.sw ? Math.sin(p.t * p.sw * 2) * 18 : 0)) * dt; p.y += p.vy * dt;
+      if (p.vr) p.r += p.vr * dt;
+      if (p.k === "txt") p.a = .15 + .6 * Math.abs(Math.sin(p.t * .8));
+      if (p.y > H + 60 || p.y < -80 || p.x > W + 60 || p.x < -60) p.dead = 1;
+    }
+    parts = parts.filter(function (p) { return !p.dead; });
+    cx.clearRect(0, 0, W, H);
+    if (sc.pre) sc.pre(tm);
+    for (var j = 0; j < parts.length; j++) drawP(parts[j]);
+  }
+  function startFx() {
+    parts = []; acc = 0;
+    var sc = SCENES[state.fx];
+    cv.style.display = fxOn ? "" : "none";
+    fxBtn.textContent = fxOn ? "✨" : "🚫";
+    fxBtn.title = fxOn ? t("fxOff") : t("fxOn");
+    fxBtn.setAttribute("aria-label", fxBtn.title);
+    if (!fxOn || !sc) { running = false; cx.clearRect(0, 0, W, H); return; }
+    if (sc.rate >= 5 && state.fx !== "fireworks") {
+      var n = Math.round(sc.rate * scale * 6);
+      for (var i = 0; i < n; i++) { var p = sc.make(); p.y = rnd(0, H); parts.push(p); }
+    }
+    accentCol = getComputedStyle(root).getPropertyValue("--accent").trim() || accentCol;
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
+  }
+
+  /* ================== 키우기 캐릭터 ================== */
+  var pet = document.getElementById("pet");
+  var STAGE_XP = [0, 10, 40, 100, 200, 500];
+  var STAGE_COL = ["#fff4d6", "#9fe0c4", "#7fd6b0", "#6cc3e8", "#b79cf0", "#ffc857"];
+  var STAGE_SCALE = [1, .72, .86, .96, 1.05, 1.1];
+  var HUNGER_MS = 3 * 3600 * 1000, JOY_MS = 4 * 3600 * 1000;
+  var ps = { xp: 0, fed: Date.now(), played: Date.now(), day: "", cdFeed: 0, cdPlay: 0, cdPet: 0 };
+  try { var raw = get("kkomi_v1"); if (raw) Object.assign(ps, JSON.parse(raw)); } catch (e) {}
+  function save() { set("kkomi_v1", JSON.stringify(ps)); }
+  function stageOf(xp) { var s = 0; for (var i = 0; i < STAGE_XP.length; i++) if (xp >= STAGE_XP[i]) s = i; return s; }
+  function pct(v) { return Math.max(0, Math.min(100, v)); }
+
+  var SVG = '<svg class="petsvg" id="petsvg" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<ellipse cx="60" cy="109" rx="30" ry="6" fill="rgba(0,0,0,.14)"/>' +
+    '<g class="bodyg">' +
+    '<g class="egg"><path d="M60 16C37 16 26 56 26 76c0 22 15 31 34 31s34-9 34-31C94 56 83 16 60 16Z" fill="#fff4d6" stroke="#e4c98a" stroke-width="2"/>' +
+    '<circle cx="48" cy="60" r="5" fill="#f2c0a0"/><circle cx="72" cy="78" r="6" fill="#f2c0a0"/><circle cx="56" cy="90" r="4" fill="#f2c0a0"/></g>' +
+    '<g class="mon" id="petmon">' +
+    '<circle class="aura" cx="60" cy="72" r="52" fill="rgba(255,210,80,.22)"/>' +
+    '<g class="horns"><path d="M34 52 L27 28 L50 44Z" fill="#ffb454"/><path d="M86 52 L93 28 L70 44Z" fill="#ffb454"/></g>' +
+    '<ellipse cx="60" cy="72" rx="35" ry="32" id="petbody" style="fill:#7fd6b0"/>' +
+    '<ellipse cx="60" cy="87" rx="22" ry="15" fill="rgba(255,255,255,.35)"/>' +
+    '<ellipse class="eye" cx="47" cy="68" rx="4.5" ry="6" fill="#222"/><ellipse class="eye" cx="73" cy="68" rx="4.5" ry="6" fill="#222"/>' +
+    '<circle cx="45.5" cy="66" r="1.7" fill="#fff"/><circle cx="71.5" cy="66" r="1.7" fill="#fff"/>' +
+    '<ellipse cx="39" cy="78" rx="5" ry="3" fill="#ff8fa8" opacity=".6"/><ellipse cx="81" cy="78" rx="5" ry="3" fill="#ff8fa8" opacity=".6"/>' +
+    '<path class="m-happy" d="M51 78 Q60 90 69 78Z" fill="#c2415b" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<path class="m-ok" d="M53 80 Q60 85 67 80" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>' +
+    '<path class="m-sad" d="M53 86 Q60 77 67 86" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>' +
+    /* 의상 */
+    '<g class="c c-santa"><path d="M36 48 L63 12 L84 48Z" fill="#d9363e"/><ellipse cx="60" cy="48" rx="27" ry="6" fill="#fff"/><circle cx="63" cy="12" r="6" fill="#fff"/></g>' +
+    '<g class="c c-party"><path d="M46 46 L62 12 L76 46Z" fill="#ffcf4a"/><path d="M52 34 L70 38 M49 42 L73 46" stroke="#ff5a6e" stroke-width="3"/><circle cx="62" cy="11" r="4" fill="#ff5a6e"/></g>' +
+    '<g class="c c-gat"><ellipse cx="60" cy="43" rx="31" ry="7" fill="#2b2b2b"/><rect x="47" y="20" width="26" height="24" rx="8" fill="#3a3a3a"/><path d="M50 46 Q60 62 70 46" fill="none" stroke="#c0392b" stroke-width="2"/></g>' +
+    '<g class="c c-flag"><line x1="98" y1="92" x2="98" y2="42" stroke="#8b5a2b" stroke-width="2.5"/><rect x="98" y="42" width="24" height="16" fill="#fff" stroke="#bbb"/><path d="M104 50a4 4 0 0 1 8 0Z" fill="#cd2e3a"/><path d="M104 50a4 4 0 0 0 8 0Z" fill="#0047a0"/><rect x="99.5" y="43.5" width="3" height="4" fill="#111"/><rect x="117.5" y="43.5" width="3" height="4" fill="#111"/><rect x="99.5" y="52.5" width="3" height="4" fill="#111"/><rect x="117.5" y="52.5" width="3" height="4" fill="#111"/></g>' +
+    '<g class="c c-balloon"><path d="M96 92 Q101 70 99 48" fill="none" stroke="#888" stroke-width="1.5"/><ellipse cx="100" cy="36" rx="11" ry="14" fill="#ff5a6e"/><ellipse cx="96" cy="30" rx="2.5" ry="4" fill="rgba(255,255,255,.5)"/></g>' +
+    '<g class="c c-songpyeon"><path d="M80 100 Q93 82 106 100 Q93 108 80 100Z" fill="#bfe8c0" stroke="#7cc08a" stroke-width="1.5"/><circle cx="90" cy="96" r="1" fill="#555"/><circle cx="96" cy="94" r="1" fill="#555"/><circle cx="100" cy="98" r="1" fill="#555"/></g>' +
+    '<g class="c c-crown"><path d="M40 46 L44 26 L53 38 L60 22 L67 38 L76 26 L80 46Z" fill="#ffcf3a" stroke="#d9a31c" stroke-width="1.5" stroke-linejoin="round"/></g>' +
+    '<g class="c c-beret"><ellipse cx="64" cy="41" rx="27" ry="10" fill="#2d4f9e" transform="rotate(-8 64 41)"/><circle cx="58" cy="31" r="3" fill="#2d4f9e"/></g>' +
+    '<g class="c c-flower"><g transform="translate(84 44)"><circle cx="0" cy="-7" r="5" fill="#ff8fc0"/><circle cx="7" cy="-2" r="5" fill="#ff8fc0"/><circle cx="4" cy="6" r="5" fill="#ff8fc0"/><circle cx="-4" cy="6" r="5" fill="#ff8fc0"/><circle cx="-7" cy="-2" r="5" fill="#ff8fc0"/><circle cx="0" cy="0" r="4" fill="#ffd54a"/></g></g>' +
+    '<g class="c c-shades"><ellipse cx="47" cy="68" rx="9.5" ry="7.5" fill="#111"/><ellipse cx="73" cy="68" rx="9.5" ry="7.5" fill="#111"/><line x1="56" y1="67" x2="64" y2="67" stroke="#111" stroke-width="2"/></g>' +
+    '<g class="c c-leaf"><path d="M70 42 Q86 28 92 46 Q78 52 70 42Z" fill="#e8743b"/><path d="M72 43 L90 45" stroke="#a8541d" stroke-width="1.2"/></g>' +
+    '<g class="c c-scarf"><path d="M30 90 Q60 104 90 90 L88 100 Q60 114 32 100Z" fill="#d9363e"/><path d="M78 100 L88 116 L77 116 L72 104Z" fill="#b82a31"/></g>' +
+    '</g></g></svg>';
+
+  var bubbleTimer = 0;
+  function say(txt, ms) {
+    var b = document.getElementById("petsay"); if (!b) return;
+    b.textContent = txt; clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () { b.textContent = idleLine(); }, ms || 5000);
+  }
+  function lines() { var d = state.ev ? EV[state.ev] : SEASON[state.season]; return lang() === "ko" ? d.kl : d.el; }
+  function idleLine() { var h = hunger(); return h > 80 ? t("hungry") : pick(lines()); }
+  function hunger() { return pct((Date.now() - ps.fed) / HUNGER_MS * 100); }
+  function joyLoss() { return pct((Date.now() - ps.played) / JOY_MS * 100); }
+  function moodOf() { var h = hunger(), j = joyLoss(); return (h > 80 || j > 85) ? "sad" : (h > 50 || j > 55) ? "ok" : "happy"; }
+  function heart(ch) {
+    var r = document.getElementById("petsvg").getBoundingClientRect(), s = document.createElement("span");
+    s.className = "heart"; s.textContent = ch || "💕";
+    s.style.left = (r.left + r.width * rnd(.3, .7)) + "px"; s.style.top = (r.top + r.height * .3) + "px";
+    document.body.appendChild(s); setTimeout(function () { s.remove(); }, 1000);
+  }
+  function addXp(n) {
+    var before = stageOf(ps.xp); ps.xp += n; var after = stageOf(ps.xp);
+    save(); renderPet();
+    if (after > before) { say(before === 0 ? t("hatch") : t("grow"), 6000); heart("✨"); }
+  }
+  function jump() { var s = document.getElementById("petsvg"); s.classList.remove("jump"); void s.getBoundingClientRect(); s.classList.add("jump"); }
+  function act(kind) {
+    var now = Date.now();
+    if (kind === "feed") {
+      if (now < ps.cdFeed) { say(t("wait"), 2500); return; }
+      ps.cdFeed = now + 8000; ps.fed = now; jump(); heart("🍙"); say(t("fed"), 3500); addXp(5);
+    } else if (kind === "play") {
+      if (now < ps.cdPlay) { say(t("wait"), 2500); return; }
+      ps.cdPlay = now + 6000; ps.played = now; jump(); heart("🎾"); say(t("played"), 3500); addXp(4);
+    } else {
+      if (now < ps.cdPet) { jump(); return; }
+      ps.cdPet = now + 2500; jump(); heart("💕"); say(t("petted"), 3000); addXp(1);
+    }
+  }
+  function buildPet() {
+    var min = get("petmin") ? get("petmin") === "1" : window.innerWidth < 700;
+    pet.className = "petbox" + (min ? " min" : "");
+    pet.innerHTML =
+      '<div class="ph"><span id="ptitle"></span><button type="button" id="pmin" aria-label="toggle">' + (min ? "＋" : "−") + "</button></div>" +
+      '<div class="pbody"><div class="bubble" id="petsay" aria-live="polite"></div>' + SVG +
+      '<div class="stat"><span id="l1"></span><div class="meter"><i id="m1"></i></div></div>' +
+      '<div class="stat"><span id="l2"></span><div class="meter"><i id="m2"></i></div></div>' +
+      '<div class="lv"><span id="lvt"></span><span id="lvn"></span></div><div class="meter"><i id="m3"></i></div>' +
+      '<div class="acts"><button type="button" class="btn" id="bFeed"></button><button type="button" class="btn" id="bPlay"></button></div></div>';
+    document.getElementById("pmin").onclick = function () {
+      var m = pet.classList.toggle("min"); this.textContent = m ? "＋" : "−"; set("petmin", m ? "1" : "0");
+    };
+    document.getElementById("bFeed").onclick = function () { act("feed"); };
+    document.getElementById("bPlay").onclick = function () { act("play"); };
+    document.getElementById("petsvg").onclick = function () { act("pet"); };
+    document.getElementById("petsvg").style.touchAction = "manipulation";
+    renderPet(); say(idleLine(), 6000);
+  }
+  function renderPet() {
+    var svg = document.getElementById("petsvg"); if (!svg) return;
+    var st = stageOf(ps.xp);
+    svg.setAttribute("data-stage", st); svg.setAttribute("data-c", state.c); svg.setAttribute("data-mood", moodOf());
+    document.getElementById("petbody").style.fill = STAGE_COL[st];
+    document.getElementById("petmon").setAttribute("transform", "translate(60 106) scale(" + STAGE_SCALE[st] + ") translate(-60 -106)");
+    document.getElementById("ptitle").textContent = t("pet");
+    document.getElementById("l1").textContent = t("full"); document.getElementById("l2").textContent = t("mood");
+    document.getElementById("m1").style.width = (100 - hunger()) + "%"; document.getElementById("m2").style.width = (100 - joyLoss()) + "%";
+    document.getElementById("bFeed").textContent = t("feed"); document.getElementById("bPlay").textContent = t("play");
+    document.getElementById("lvt").textContent = t("stages")[st];
+    var nx = STAGE_XP[st + 1];
+    document.getElementById("lvn").textContent = nx ? ps.xp + " / " + nx + " XP" : t("max");
+    document.getElementById("m3").style.width = nx ? pct((ps.xp - STAGE_XP[st]) / (nx - STAGE_XP[st]) * 100) + "%" : "100%";
+  }
+
+  /* ---------- 연결 ---------- */
+  function applyAll() { resolve(); buildSelect(); renderBanner(); startFx(); renderPet(); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+  sel.addEventListener("change", function () {
+    mode = sel.value; set("evmode", mode); applyAll();
+    say(idleLine(), 6000);
+  });
+  fxBtn.addEventListener("click", function () { fxOn = !fxOn; set("fx", fxOn ? "1" : "0"); startFx(); });
+  window.addEventListener("resize", function () { resize(); });
+  new MutationObserver(function () { buildSelect(); renderBanner(); startFx(); renderPet(); say(idleLine(), 4000); })
+    .observe(body, { attributes: true, attributeFilter: ["data-lang"] });
+  new MutationObserver(function () { accentCol = getComputedStyle(root).getPropertyValue("--accent").trim() || accentCol; })
+    .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  setInterval(renderPet, 30000);
+
+  resize(); resolve(); buildSelect(); renderBanner(); buildPet(); startFx();
+  if (ps.day !== today()) {
+    var first = ps.day === ""; ps.day = today(); save();
+    if (!first) { setTimeout(function () { say(t("daily"), 6000); addXp(10); }, 1200); } else { ps.xp = Math.max(ps.xp, 0); }
+  }
+  window.__fx = { eventFor: eventFor, lunar: lunar, state: state };
+})();
+</script>
+</body>
+</html>
