@@ -110,9 +110,10 @@
   [data-theme="dark"][data-event="seollal"], [data-theme="dark"][data-event="newyear"] { --accent:#ff7a70; --accent-soft:#3b1c1a; }
 
   #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-  .hero { background: radial-gradient(ellipse at 20% 0%, var(--glow), transparent 65%); border-radius: 0 0 28px 28px; }
+  body::before { content:''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 120% 70% at 50% -10%, var(--glow), transparent 70%); }
 
-  .tools select.btn { max-width: 150px; padding-right: 6px; }
+  .tools select.btn { width: auto; min-width: 190px; max-width: none; padding-right: 8px; text-overflow: clip; }
   .banner {
     display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: center;
     margin: 0 0 18px; padding: 8px 14px; border-radius: 12px; font-size: 14px;
@@ -163,7 +164,7 @@
   .lv { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .heart { position: fixed; z-index: 30; pointer-events: none; font-size: 20px; animation: floatup 1s ease-out forwards; }
   @keyframes floatup { to { transform: translateY(-60px); opacity: 0; } }
-  @media (max-width: 600px) { .petbox { width: 188px; right: 8px; bottom: 8px; } .tools select.btn { max-width: 110px; } }
+  @media (max-width: 600px) { .petbox { width: 188px; right: 8px; bottom: 8px; } .tools select.btn { min-width: 150px; } }
   @media (prefers-reduced-motion: reduce) {
     .petsvg .bodyg, .petsvg .egg, .petsvg .eye { animation: none; }
   }
@@ -570,13 +571,13 @@
   /* ---------- 문구 ---------- */
   var T = {
     ko: { auto: "📅 오늘 날짜 (자동)", seasons: "계절", events: "공휴일·이벤트", fxOn: "배경 효과 켜기", fxOff: "배경 효과 끄기",
-      pet: "🐾 꼬미 키우기", feed: "🍙 먹이", play: "🎾 놀기", full: "포만감", mood: "기분", lv: "Lv.", next: "다음 성장까지", max: "최고 단계!",
+      pet: "🐾 찐탱이 키우기", feed: "🍙 먹이", play: "🎾 놀기", full: "포만감", mood: "기분", lv: "Lv.", next: "다음 성장까지", max: "최고 단계!",
       stages: ["알", "아기", "어린이", "청소년", "어른", "전설"], today: "오늘은", preview: "미리보기", nextEv: "다음 이벤트", d: "D-",
-      hungry: "배고파요… 🍙", fed: "냠냠! 맛있어요 😋", played: "와! 신나요! 🎾", petted: "헤헤, 좋아요 💕", wait: "잠깐만요, 아직 배불러요~", hatch: "알이 깨졌어요! 🐣", grow: "성장했어요! ✨", daily: "오늘 첫 방문 보너스 +10 XP 🎁", reset: "처음부터 다시", resetQ: "꼬미를 처음부터 다시 키울까요?" },
+      hungry: "배고파요… 🍙", fed: "냠냠! 맛있어요 😋", played: "와! 신나요! 🎾", petted: "헤헤, 좋아요 💕", wait: "잠깐만요, 아직 배불러요~", hatch: "알이 깨졌어요! 🐣", grow: "성장했어요! ✨", daily: "오늘 첫 방문 보너스 +10 XP 🎁", reset: "처음부터 다시", resetQ: "찐탱이를 처음부터 다시 키울까요?" },
     en: { auto: "📅 Today (auto)", seasons: "Seasons", events: "Holidays & events", fxOn: "Turn effects on", fxOff: "Turn effects off",
-      pet: "🐾 Raise Kkomi", feed: "🍙 Feed", play: "🎾 Play", full: "Fullness", mood: "Mood", lv: "Lv.", next: "To next stage", max: "Max stage!",
+      pet: "🐾 Raise Jjintaeng", feed: "🍙 Feed", play: "🎾 Play", full: "Fullness", mood: "Mood", lv: "Lv.", next: "To next stage", max: "Max stage!",
       stages: ["Egg", "Baby", "Kid", "Teen", "Adult", "Legend"], today: "Today is", preview: "Preview", nextEv: "Next event", d: "D-",
-      hungry: "I'm hungry… 🍙", fed: "Yum! Delicious 😋", played: "Wheee! So fun! 🎾", petted: "Hehe, that feels nice 💕", wait: "Hold on, I'm still full~", hatch: "I hatched! 🐣", grow: "I grew up! ✨", daily: "First visit today: +10 XP 🎁", reset: "Start over", resetQ: "Start raising Kkomi over from the beginning?" }
+      hungry: "I'm hungry… 🍙", fed: "Yum! Delicious 😋", played: "Wheee! So fun! 🎾", petted: "Hehe, that feels nice 💕", wait: "Hold on, I'm still full~", hatch: "I hatched! 🐣", grow: "I grew up! ✨", daily: "First visit today: +10 XP 🎁", reset: "Start over", resetQ: "Start raising Jjintaeng over from the beginning?" }
   };
   function t(k) { return T[lang()][k]; }
 
