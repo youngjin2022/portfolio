@@ -32,7 +32,7 @@
   #keys { display: grid; grid-template-columns: repeat(3, 14vw); grid-auto-rows: 19vh; gap: 2.5vh; }
   #keys button { border-radius: 3vh; font-size: 9vh; font-weight: 700; }
 
-  .text { font-size: 7vw; font-weight: 800; word-break: keep-all; padding: 0 5vw; }
+  .text { font-size: 7vw; line-height: 1.6; font-weight: 800; word-break: keep-all; padding: 0 5vw; }
 
   /* 세로 방향일 때만 회전 안내 표시 */
   #rotate { display: none; z-index: 10; font-size: 6vw; }
@@ -51,8 +51,7 @@
     <div id="keys"></div>
   </div>
 
-  <div class="screen" id="loading" hidden><p class="text">인출중입니다.</p></div>
-  <div class="screen" id="done" hidden><p class="text">생신축하드려요🖤</p></div>
+  <div class="screen" id="loading" hidden><p class="text">인출중입니다.<br>생신축하드려요🖤</p></div>
   <div class="screen" id="rotate">휴대폰을 가로로 돌려주세요.</div>
 
 <script>
@@ -62,7 +61,7 @@
 
   // 지정한 화면만 표시
   function show(name) {
-    ['home', 'pin', 'loading', 'done'].forEach((id) => { $(id).hidden = id !== name; });
+    ['home', 'pin', 'loading'].forEach((id) => { $(id).hidden = id !== name; });
   }
 
   // 입력한 자릿수만큼 ● 표시
@@ -81,7 +80,6 @@
     if (input === PASSWORD) {
       input = '';
       show('loading');
-      setTimeout(() => show('done'), 3000); // 3초 후 축하 화면
     } else {
       input = '';
       drawDots();
