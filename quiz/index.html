@@ -1,1 +1,172 @@
-a
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>커플 대항 퀴즈</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: #000;
+    font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; text-align: center; }
+  button { font: inherit; font-weight: 700; color: #000; background: #fff; border: 2px solid #000; border-radius: 10px; padding: .5em 1em; cursor: pointer; }
+  button:hover { background: #eee; }
+  [hidden] { display: none !important; }
+  h1, h2 { margin: .3em 0; }
+  footer button { padding: .2em .8em; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; padding: 2vh 3vw; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .card { border: 2px solid #000; border-radius: 14px; padding: 16px; width: 300px; }
+  textarea { width: min(700px, 90vw); height: 130px; font: inherit; font-size: 14px; }
+  #photo { max-width: 80vw; max-height: 40vh; }
+  #stage { position: relative; width: min(640px, 80vw); aspect-ratio: 16 / 9; }
+  #stage iframe { width: 100%; height: 100%; border: 0; }
+  /* 정답 공개 전까지 영상 가리기 */
+  #cover { position: absolute; inset: 0; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  #answer { font-size: clamp(32px, 5vw, 64px); font-weight: 800; min-height: 1.4em; }
+  #timer { font-size: 40px; font-weight: 800; min-width: 3em; }
+  footer { display: flex; border-top: 2px solid #000; }
+  .team { flex: 1; padding: 10px; border-right: 1px solid #000; }
+  .team input { font: inherit; font-weight: 700; text-align: center; border: 0; width: 100%; }
+  .score { font-size: 48px; font-weight: 800; }
+</style>
+</head>
+<body>
+<!-- 준비 화면 -->
+<main id="setup">
+  <h1>커플 대항 퀴즈</h1>
+  <p>파일 이름이 정답이 됩니다. (예: 아이유.jpg, 밤편지.mp3) 파일은 업로드되지 않고 이 컴퓨터에서만 사용됩니다.</p>
+  <div class="row">
+    <div class="card"><h2>① 인물 사진</h2><input type="file" id="f-photo" accept="image/*" multiple><p><button data-start="photo">시작</button></p></div>
+    <div class="card"><h2>② 노래</h2><input type="file" id="f-song" accept="audio/*" multiple><p><button data-start="song">시작</button></p></div>
+    <div class="card"><h2>③ 영화 대사</h2><input type="file" id="f-movie" accept="audio/*" multiple><p><button data-start="movie">시작</button></p></div>
+  </div>
+  <p>음원 파일이 없으면 유튜브를 한 줄에 하나씩 입력하세요: <b>주소 | 시작(초) | 정답</b></p>
+  <label>노래<br><textarea id="yt-song" placeholder="https://youtu.be/영상ID | 0 | 노래 제목"></textarea></label>
+  <label>영화 대사<br><textarea id="yt-movie" placeholder="https://youtu.be/영상ID | 35 | 영화 제목"></textarea></label>
+</main>
+
+<!-- 문제 화면 -->
+<main id="game" hidden>
+  <h2 id="title"></h2>
+  <img id="photo" alt="문제 사진">
+  <div id="stage"><div id="player"></div><div id="cover">🎧</div></div>
+  <div class="row" id="plays">
+    <button data-sec="1">1초 듣기</button><button data-sec="3">3초 듣기</button><button data-sec="5">5초 듣기</button>
+    <button data-sec="15">15초 듣기</button><button id="stop">정지</button>
+  </div>
+  <p id="msg"></p>
+  <div id="answer"></div>
+  <div class="row">
+    <button id="home">처음으로</button><button id="count">⏱ 10초</button><span id="timer"></span>
+    <button id="reveal">정답 공개</button><button id="next">다음 문제</button>
+  </div>
+</main>
+
+<footer id="teams"></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const NAMES = { photo: '인물 맞추기', song: '노래 맞추기', movie: '영화 대사 맞추기' };
+let type, list = [], index = 0, stopTimer, countTimer, player, ready = false, playLimit = 0;
+const audio = new Audio();
+
+// 새로고침해도 점수·팀 이름·유튜브 목록 유지
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const teams = load('quizTeams', [1, 2, 3].map((n) => ({ name: n + '번 커플', score: 0 })));
+
+teams.forEach((team) => {
+  const box = document.createElement('div');
+  box.className = 'team';
+  box.innerHTML = '<input><div class="score"></div><button>－1</button> <button>＋1</button>';
+  const [input, score, minus, plus] = [box.querySelector('input'), box.querySelector('.score'), ...box.querySelectorAll('button')];
+  input.value = team.name; score.textContent = team.score;
+  input.oninput = () => { team.name = input.value; save('quizTeams', teams); };
+  const add = (n) => { team.score += n; score.textContent = team.score; save('quizTeams', teams); };
+  minus.onclick = () => add(-1); plus.onclick = () => add(1);
+  $('teams').appendChild(box);
+});
+['song', 'movie'].forEach((k) => {
+  $('yt-' + k).value = load('yt-' + k, '');
+  $('yt-' + k).oninput = (e) => save('yt-' + k, e.target.value);
+});
+
+// 유튜브 주소에서 영상 ID 추출
+const videoId = (url) => (url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+
+function buildList(kind) {
+  const files = [...$('f-' + kind).files].map((f) => ({ answer: f.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(f) }));
+  const lines = kind === 'photo' ? [] : $('yt-' + kind).value.split('\n').map((line) => {
+    const [url = '', start = '0', ...rest] = line.split('|').map((s) => s.trim());
+    return { id: videoId(url), start: Number(start) || 0, answer: rest.join('|') };
+  }).filter((q) => q.id && q.answer);
+  const all = [...files, ...lines];
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } // 순서 섞기
+  return all;
+}
+
+function stop() {
+  clearTimeout(stopTimer); playLimit = 0; audio.pause();
+  if (ready) player.pauseVideo();
+}
+
+function showQuestion() {
+  stop(); clearInterval(countTimer);
+  const q = list[index];
+  $('title').textContent = `${NAMES[type]} ${index + 1} / ${list.length}`;
+  $('answer').textContent = ''; $('timer').textContent = ''; $('msg').textContent = '';
+  $('photo').hidden = type !== 'photo';
+  $('plays').hidden = type === 'photo';
+  $('stage').hidden = !q.id; $('cover').hidden = false;
+  if (type === 'photo') $('photo').src = q.url;
+  else if (q.id) { if (ready) player.cueVideoById({ videoId: q.id, startSeconds: q.start }); }
+  else audio.src = q.url;
+}
+
+function play(seconds) {
+  const q = list[index];
+  stop();
+  if (!q.id) {
+    audio.currentTime = 0; audio.play();
+    stopTimer = setTimeout(stop, seconds * 1000);
+  } else if (ready) {
+    playLimit = seconds; // 실제 재생이 시작된 뒤부터 시간 측정
+    player.loadVideoById({ videoId: q.id, startSeconds: q.start });
+  } else $('msg').textContent = '유튜브를 불러오는 중입니다. 잠시 후 다시 눌러주세요.';
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    playerVars: { controls: 0, rel: 0, playsinline: 1 },
+    events: {
+      onReady: () => { ready = true; const q = list[index]; if (q && q.id) player.cueVideoById({ videoId: q.id, startSeconds: q.start }); },
+      onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING && playLimit) { clearTimeout(stopTimer); stopTimer = setTimeout(stop, playLimit * 1000); } },
+      onError: () => { $('msg').textContent = '이 영상은 재생할 수 없습니다. 다른 영상으로 바꿔주세요.'; },
+    },
+  });
+};
+
+document.querySelectorAll('[data-start]').forEach((b) => b.onclick = () => {
+  type = b.dataset.start; list = buildList(type); index = 0;
+  if (!list.length) return alert('문제가 없습니다. 파일을 선택하거나 유튜브 목록을 입력해주세요.');
+  $('setup').hidden = true; $('game').hidden = false;
+  showQuestion();
+});
+document.querySelectorAll('[data-sec]').forEach((b) => b.onclick = () => play(Number(b.dataset.sec)));
+$('stop').onclick = stop;
+$('reveal').onclick = () => { $('answer').textContent = list[index].answer; $('cover').hidden = true; clearInterval(countTimer); };
+$('next').onclick = () => {
+  if (index + 1 < list.length) { index++; showQuestion(); }
+  else $('msg').textContent = '마지막 문제입니다.';
+};
+$('home').onclick = () => { stop(); clearInterval(countTimer); $('game').hidden = true; $('setup').hidden = false; };
+$('count').onclick = () => {
+  clearInterval(countTimer);
+  let n = 10; $('timer').textContent = n;
+  countTimer = setInterval(() => { $('timer').textContent = --n || '끝!'; if (n <= 0) clearInterval(countTimer); }, 1000);
+};
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
